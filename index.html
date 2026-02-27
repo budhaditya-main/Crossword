@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tafteesh Research Club — The Investigator's Crossword</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #f5f0e8;
+    --aged: #e8dfc8;
+    --sepia: #8b6914;
+    --rust: #8b2500;
+    --gold: #b8860b;
+    --correct-glow: #2d5a1b;
+    --rule: #3a2a10;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2c2416;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    min-height: 100vh;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    color: var(--ink);
+  }
+
+  .newspaper-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* NEWSPAPER MASTHEAD */
+  .masthead {
+    background: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    border: 3px double var(--rule);
+    border-bottom: none;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--rule);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .top-rule {
+    border-top: 8px solid var(--rule);
+    border-bottom: 2px solid var(--rule);
+    background: var(--rule);
+    height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .top-rule-inner {
+    background: var(--aged);
+    height: 2px;
+    flex: 1;
+    max-width: 200px;
+  }
+
+  .top-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 30px;
+    border-bottom: 1px solid var(--rule);
+    font-family: 'Special Elite', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+  }
+
+  .masthead-center {
+    text-align: center;
+    padding: 20px 40px 15px;
+    border-bottom: 4px double var(--rule);
+    position: relative;
+    z-index: 1;
+  }
+
+  .club-name-gothic {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: clamp(3rem, 8vw, 7rem);
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+  }
+
+  .club-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(0.7rem, 1.5vw, 0.95rem);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-top: 4px;
+  }
+
+  .masthead-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+    justify-content: center;
+  }
+
+  .masthead-divider span {
+    font-size: 1.2rem;
+    color: var(--sepia);
+  }
+
+  .masthead-divider .rule-line {
+    height: 1px;
+    background: var(--sepia);
+    flex: 1;
+    max-width: 120px;
+  }
+
+  .issue-line {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--sepia);
+    text-align: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--sepia);
+    margin: 0 30px;
+  }
+
+  .headline-section {
+    padding: 18px 40px 20px;
+    text-align: center;
+    border-bottom: 3px double var(--rule);
+    position: relative;
+    z-index: 1;
+  }
+
+  .crossword-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .crossword-headline em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .deck-copy {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: clamp(0.8rem, 1.4vw, 1rem);
+    color: var(--sepia);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* PROGRESS TRACKER */
+  .tracker-band {
+    background: var(--ink);
+    color: var(--aged);
+    padding: 8px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    flex-wrap: wrap;
+  }
+
+  .tracker-title {
+    font-weight: bold;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #d4a843;
+    flex-shrink: 0;
+  }
+
+  .tracker-bar-wrap {
+    flex: 1;
+    min-width: 150px;
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tracker-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b6914, #d4a843);
+    transition: width 0.8s ease;
+    width: 0%;
+  }
+
+  .tracker-stats {
+    color: #d4a843;
+    flex-shrink: 0;
+  }
+
+  /* MAIN CONTENT LAYOUT */
+  .newspaper-body {
+    background: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    border: 3px double var(--rule);
+    border-top: none;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 0;
+  }
+
+  .crossword-section {
+    padding: 24px 20px 24px 30px;
+    border-right: 2px solid var(--rule);
+  }
+
+  .crossword-grid-container {
+    overflow-x: auto;
+    padding: 4px;
+  }
+
+  .crossword-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--rule);
+    border: 2px solid var(--rule);
+    width: max-content;
+    margin: 0 auto;
+  }
+
+  .cell {
+    width: 34px;
+    height: 34px;
+    background: var(--paper);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .cell.black {
+    background: var(--ink);
+    cursor: default;
+  }
+
+  .cell.active {
+    background: #e8e0c5;
+  }
+
+  .cell.word-active {
+    background: #f0e8d0;
+  }
+
+  .cell.correct {
+    background: #e8f5e1;
+    animation: correctPulse 0.6s ease;
+  }
+
+  @keyframes correctPulse {
+    0% { background: #b8ffb0; box-shadow: inset 0 0 0 2px #2d5a1b; }
+    100% { background: #e8f5e1; box-shadow: none; }
+  }
+
+  .cell-number {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    font-size: 8px;
+    font-family: 'Special Elite', monospace;
+    line-height: 1;
+    color: var(--sepia);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .cell-input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    text-transform: uppercase;
+    cursor: pointer;
+    caret-color: transparent;
+    padding-top: 8px;
+  }
+
+  .cell-input:disabled {
+    cursor: default;
+  }
+
+  /* CLUE PANELS */
+  .clues-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .clue-panel {
+    border: 1px solid var(--sepia);
+  }
+
+  .clue-panel-header {
+    background: var(--ink);
+    color: var(--aged);
+    padding: 6px 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .clue-list {
+    padding: 8px;
+    max-height: 380px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sepia) var(--aged);
+  }
+
+  .clue-item {
+    display: flex;
+    gap: 6px;
+    padding: 3px 4px;
+    cursor: pointer;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    transition: background 0.15s;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .clue-item:hover { background: rgba(139,105,20,0.1); }
+
+  .clue-item.active-clue {
+    background: rgba(139,37,0,0.1);
+    border-left: 3px solid var(--rust);
+  }
+
+  .clue-item.solved-clue {
+    color: var(--correct-glow);
+    text-decoration: line-through;
+    opacity: 0.7;
+  }
+
+  .clue-num {
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 0.7rem;
+    color: var(--rust);
+    flex-shrink: 0;
+    min-width: 22px;
+  }
+
+  .clue-text { flex: 1; font-family: 'IM Fell English', serif; }
+
+  /* SIDEBAR */
+  .sidebar {
+    padding: 20px 16px 20px 16px;
+    background: var(--aged);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .sidebar-section {
+    margin-bottom: 20px;
+  }
+
+  .sidebar-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rust);
+    border-bottom: 2px solid var(--rust);
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+  }
+
+  /* ANNOTATIONS */
+  .annotation-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .annotation {
+    background: var(--paper);
+    border: 1px solid var(--sepia);
+    border-left: 3px solid var(--gold);
+    padding: 8px 10px;
+    font-size: 0.7rem;
+    font-family: 'IM Fell English', serif;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(8px);
+    animation: slideIn 0.5s ease forwards;
+  }
+
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .annotation-word {
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--rust);
+    display: block;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* CURRENT CLUE DISPLAY */
+  .current-clue-box {
+    background: var(--ink);
+    color: var(--aged);
+    padding: 12px;
+    border: 1px solid var(--rule);
+    margin-bottom: 14px;
+    min-height: 70px;
+  }
+
+  .current-clue-label {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .current-clue-text {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--paper);
+  }
+
+  .current-clue-dir {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    color: #d4a843;
+    margin-top: 4px;
+  }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    background: var(--ink);
+    color: var(--aged);
+  }
+
+  .btn-reveal {
+    border-color: var(--rust);
+    color: var(--rust);
+  }
+
+  .btn-reveal:hover {
+    background: var(--rust);
+    color: white;
+  }
+
+  /* CREDITS */
+  .credits-footer {
+    background: var(--ink);
+    color: var(--aged);
+    padding: 16px 30px;
+    border: 3px double var(--rule);
+    border-top: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .credits-left {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+  }
+
+  .credits-center {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+  }
+
+  .credits-right {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    text-align: right;
+    line-height: 1.8;
+    color: #b0a080;
+  }
+
+  /* VICTORY SCREEN */
+  .victory-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 16, 8, 0.95);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 40px 20px;
+  }
+
+  .victory-paper {
+    background: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    max-width: 700px;
+    margin: 0 auto;
+    border: 4px double var(--rule);
+    padding: 50px 60px;
+    text-align: center;
+    position: relative;
+  }
+
+  .victory-paper::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid var(--sepia);
+    pointer-events: none;
+  }
+
+  .victory-gothic {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 3.5rem;
+    color: var(--rust);
+    margin-bottom: 10px;
+  }
+
+  .victory-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .research-statement {
+    background: var(--aged);
+    border: 1px solid var(--sepia);
+    border-left: 4px solid var(--rust);
+    padding: 20px 24px;
+    text-align: left;
+    margin: 20px 0;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .victory-close {
+    margin-top: 20px;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    padding: 10px 24px;
+    border: 2px solid var(--rust);
+    background: transparent;
+    color: var(--rust);
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .victory-close:hover { background: var(--rust); color: white; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--aged); }
+  ::-webkit-scrollbar-thumb { background: var(--sepia); }
+
+  .decorative-rule {
+    text-align: center;
+    color: var(--sepia);
+    font-size: 1rem;
+    margin: 8px 0;
+    letter-spacing: 0.3em;
+  }
+
+  @media (max-width: 900px) {
+    .newspaper-body {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      border-top: 2px solid var(--rule);
+    }
+    .clues-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .highlight-cell {
+    box-shadow: inset 0 0 0 2px var(--rust);
+  }
+
+  /* FLOATING CLUE CARD */
+  #clueCard {
+    position: fixed;
+    z-index: 900;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    width: 300px;
+  }
+
+  #clueCard.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: none;
+  }
+
+  .clue-card-inner {
+    background: var(--paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    border: 2px solid var(--rule);
+    box-shadow: 4px 6px 0 rgba(26,16,8,0.35), 0 0 0 1px rgba(139,105,20,0.3);
+    position: relative;
+  }
+
+  .clue-card-inner::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(139,105,20,0.3);
+    pointer-events: none;
+  }
+
+  .clue-card-header {
+    background: var(--ink);
+    padding: 7px 12px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .clue-card-num {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .clue-card-dir-badge {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    background: var(--rust);
+    color: white;
+    padding: 1px 6px;
+    letter-spacing: 0.1em;
+  }
+
+  .clue-card-body {
+    padding: 10px 14px 12px;
+  }
+
+  .clue-card-text {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .clue-card-blanks {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--sepia);
+  }
+
+  .clue-card-blank {
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid var(--ink);
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 20px;
+    flex-shrink: 0;
+  }
+
+  .clue-card-blank.filled {
+    color: var(--rust);
+    border-bottom-color: var(--rust);
+  }
+
+  .clue-card-blank.current-pos {
+    border-bottom: 2.5px solid var(--rust);
+    background: rgba(139,37,0,0.08);
+    animation: blinkUnderline 0.9s ease infinite alternate;
+  }
+
+  @keyframes blinkUnderline {
+    from { border-bottom-color: var(--rust); }
+    to   { border-bottom-color: rgba(139,37,0,0.25); }
+  }
+
+  .clue-card-footer {
+    background: var(--aged);
+    border-top: 1px solid var(--sepia);
+    padding: 4px 12px;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--sepia);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* Notch arrow pointing up */
+  .clue-card-arrow {
+    position: absolute;
+    top: -9px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 9px solid var(--rule);
+  }
+
+  .clue-card-arrow::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: -6px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 7px solid var(--paper);
+  }
+
+  .clue-card-arrow.arrow-down {
+    top: auto;
+    bottom: -9px;
+    border-bottom: none;
+    border-top: 9px solid var(--rule);
+  }
+
+  .clue-card-arrow.arrow-down::after {
+    top: auto;
+    bottom: 2px;
+    border-bottom: none;
+    border-top: 7px solid var(--paper);
+  }
+</style>
+</head>
+<body>
+<div class="newspaper-wrapper">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="top-rule">
+      <div class="top-rule-inner"></div>
+    </div>
+    <div class="top-strip">
+      <span>FOUNDED IN THE PURSUIT OF MEANING</span>
+      <span>ENGLISH & CULTURAL STUDIES</span>
+      <span id="datestamp">Vol. I · No. 1</span>
+    </div>
+
+    <div class="masthead-center">
+      <div class="club-name-gothic">Tafteesh</div>
+      <div class="masthead-divider">
+        <div class="rule-line"></div>
+        <span>✦</span>
+        <div class="rule-line"></div>
+      </div>
+      <div class="club-subtitle">Research Club &nbsp;·&nbsp; English &amp; Cultural Studies &nbsp;·&nbsp; The Investigator's Crossword</div>
+    </div>
+
+    <div class="issue-line">
+      PRESS · INQUIRY · INTERPRETATION · THEORY · METHOD · DISCOURSE · CRITIQUE · PRAXIS
+    </div>
+
+    <div class="headline-section">
+      <div class="crossword-headline">The <em>Grand Investigator's</em> Crossword<br>of Research, Language &amp; Cultural Theory</div>
+      <div class="deck-copy">"To investigate is to read the world as a text — this puzzle is your fieldwork." · Tafteesh Research Club</div>
+      <div class="masthead-divider" style="margin-top:10px;">
+        <div class="rule-line"></div>
+        <span style="font-family:'IM Fell English',serif;font-style:italic;font-size:0.75rem;color:var(--sepia)">solve · discover · annotate · understand</span>
+        <div class="rule-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS TRACKER -->
+  <div class="tracker-band">
+    <span class="tracker-title">🔍 Investigating Meaning</span>
+    <div class="tracker-bar-wrap">
+      <div class="tracker-bar-fill" id="progressBar"></div>
+    </div>
+    <span class="tracker-stats" id="progressStats">0 / <span id="totalWords">0</span> words solved</span>
+    <span style="margin-left:auto; color:#999; font-size:0.65rem;">Click a cell · Type letters · Navigate with arrows</span>
+  </div>
+
+  <!-- MAIN BODY -->
+  <div class="newspaper-body">
+    <!-- CROSSWORD + CLUES -->
+    <div class="crossword-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div class="controls">
+          <button class="btn" onclick="checkAll()">Check All</button>
+          <button class="btn btn-reveal" onclick="revealCurrent()">Reveal Letter</button>
+          <button class="btn" onclick="clearAll()">Clear</button>
+        </div>
+        <div style="font-family:'Special Elite',monospace;font-size:0.65rem;color:var(--sepia);letter-spacing:0.1em;">
+          CLICK TWICE TO SWITCH DIRECTION
+        </div>
+      </div>
+
+      <div class="crossword-grid-container">
+        <div class="crossword-grid" id="crosswordGrid"></div>
+      </div>
+
+      <div class="clues-row">
+        <div class="clue-panel">
+          <div class="clue-panel-header">↔ Across</div>
+          <div class="clue-list" id="acrossClues"></div>
+        </div>
+        <div class="clue-panel">
+          <div class="clue-panel-header">↕ Down</div>
+          <div class="clue-list" id="downClues"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-header">Current Clue</div>
+        <div class="current-clue-box" id="currentClueBox">
+          <div class="current-clue-label">Select a cell to begin</div>
+          <div class="current-clue-text" id="currentClueText">Click any white cell on the grid to see your clue here.</div>
+          <div class="current-clue-dir" id="currentClueDir"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-header">Research Annotations</div>
+        <div class="annotation-feed" id="annotationFeed">
+          <div style="font-family:'IM Fell English',serif;font-style:italic;font-size:0.75rem;color:var(--sepia);padding:8px;">
+            Solve words to unlock theoretical notes and definitions from the field of English &amp; Cultural Studies...
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CREDITS -->
+  <div class="credits-footer">
+    <div class="credits-left">
+      <strong style="color:#d4a843;letter-spacing:0.15em;">HEADS OF TAFTEESH RESEARCH CLUB</strong><br>
+      Rahul Bothra &nbsp;·&nbsp; Jigyasa Arya
+    </div>
+    <div class="credits-center">Tafteesh</div>
+    <div class="credits-right">
+      Game Designed &amp; Crafted by<br>
+      <strong style="color:#d4a843;">Budhaditya</strong><br>
+      English &amp; Cultural Studies · Research Division
+    </div>
+  </div>
+
+</div><!-- end newspaper-wrapper -->
+
+<!-- FLOATING CLUE CARD -->
+<div id="clueCard">
+  <div class="clue-card-inner">
+    <div class="clue-card-arrow" id="clueCardArrow"></div>
+    <div class="clue-card-header">
+      <span class="clue-card-num" id="clueCardNum">—</span>
+      <span class="clue-card-dir-badge" id="clueCardDirBadge">ACROSS</span>
+    </div>
+    <div class="clue-card-body">
+      <div class="clue-card-text" id="clueCardText"></div>
+      <div class="clue-card-blanks" id="clueCardBlanks"></div>
+    </div>
+    <div class="clue-card-footer">Tafteesh Research Club &nbsp;·&nbsp; تفتیش</div>
+  </div>
+</div>
+
+<!-- VICTORY SCREEN -->
+<div class="victory-screen" id="victoryScreen">
+  <div class="victory-paper">
+    <div class="victory-gothic">Tafteesh</div>
+    <div class="decorative-rule">✦ ✦ ✦</div>
+    <div class="victory-headline">Investigation Complete.<br>The Text Has Spoken.</div>
+    <div class="decorative-rule">— ✦ —</div>
+    <div class="research-statement">
+      "Through discourse, ideology, and the hermeneutic act of reading, the researcher becomes a subject positioned within power structures, navigating intertextuality and polyphony to construct a thesis that interrogates hegemony, deconstructs the signifier, and gestures toward praxis — this is the work of Tafteesh."
+    </div>
+    <div style="font-family:'IM Fell English',serif;font-style:italic;color:var(--sepia);font-size:0.85rem;margin:16px 0;">
+      You have mastered the language of research. Your inquiry is complete.
+    </div>
+    <div style="font-family:'Special Elite',monospace;font-size:0.7rem;color:var(--sepia);letter-spacing:0.1em;margin-bottom:8px;">
+      TAFTEESH RESEARCH CLUB · ENGLISH &amp; CULTURAL STUDIES<br>
+      Heads: Rahul Bothra &amp; Jigyasa Arya · Game by Budhaditya
+    </div>
+    <button class="victory-close" onclick="closeVictory()">Continue Investigating ✦</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// CROSSWORD DATA — 20×20 grid, 70+ clues
+// ============================================================
+
+const GRID_SIZE = 20;
+
+// Word placements: {word, row, col, dir:'A'|'D', clue, note}
+const WORDS = [
+  // ACROSS
+  {w:"DISCOURSE",    r:0,  c:0,  d:'A', n:1,  clue:"Language in use; Foucault's key concept for how knowledge is structured and regulated",
+   note:"Discourse (Foucault) refers to systems of knowledge and language that define what can be said and who can say it within a given historical period."},
+  {w:"HEGEMONY",     r:0,  c:10, d:'A', n:2,  clue:"Gramsci's term for dominant group's cultural leadership over society",
+   note:"Hegemony (Gramsci): The way ruling classes maintain power not just through force but through cultural consent — making their worldview seem natural and universal."},
+  {w:"SIGNIFIER",    r:2,  c:0,  d:'A', n:3,  clue:"In Saussurean linguistics, the sound-image or word form (not the concept)",
+   note:"The Signifier is the form a sign takes (sound/image/word). Paired with the Signified (concept) to form the Sign in Saussure's structural linguistics."},
+  {w:"IDEOLOGY",     r:2,  c:11, d:'A', n:4,  clue:"System of ideas that sustains power; Althusser's ISA is its apparatus",
+   note:"Ideology (Althusser, Marx): The set of beliefs and representations through which individuals relate to their real conditions of existence — often masking contradictions."},
+  {w:"ETHNOGRAPHY",  r:4,  c:0,  d:'A', n:5,  clue:"Qualitative research method involving immersive fieldwork and cultural observation",
+   note:"Ethnography: A research methodology rooted in anthropology, involving sustained participation and observation within a cultural setting to understand its lived meanings."},
+  {w:"POLYPHONY",    r:4,  c:11, d:'A', n:6,  clue:"Bakhtin's term: many voices, none subordinated to an authorial voice",
+   note:"Polyphony (Bakhtin): In the novel, the existence of multiple, independent voices and consciousnesses — not resolved into one authorial perspective."},
+  {w:"INTERTEXTUALITY",r:6,c:0, d:'A', n:7,  clue:"Kristeva's concept: every text absorbs and transforms other texts",
+   note:"Intertextuality (Kristeva/Barthes): The idea that no text is an island — all texts are woven from quotations, echoes, and references to other texts."},
+  {w:"POSITIVISM",   r:8,  c:0,  d:'A', n:8,  clue:"Research philosophy claiming only empirically verifiable facts constitute knowledge",
+   note:"Positivism: A philosophical stance that knowledge can only be derived from observable, measurable phenomena — the basis of much quantitative social science."},
+  {w:"DIALOGISM",    r:8,  c:10, d:'A', n:9,  clue:"Bakhtin's principle: all utterances are inherently responsive to other utterances",
+   note:"Dialogism (Bakhtin): Language is fundamentally relational — every word anticipates a response and is shaped by prior speech."},
+  {w:"PHENOMENOLOGY",r:10, c:0,  d:'A', n:10, clue:"Husserl's philosophy of studying structures of conscious experience",
+   note:"Phenomenology (Husserl, Merleau-Ponty): The study of structures of experience and consciousness — bracketing assumptions to describe phenomena as they appear."},
+  {w:"ARCHETYPE",    r:10, c:14, d:'A', n:11, clue:"Jung's universal symbol or character pattern recurring in myth and literature",
+   note:"Archetypes (Jung): Universal, primordial images and motifs that recur across cultures — the Hero, the Shadow, the Trickster — residing in the collective unconscious."},
+  {w:"SUBALTERN",    r:12, c:0,  d:'A', n:12, clue:"Spivak's term: those who cannot speak within dominant discourse",
+   note:"Subaltern (Spivak, after Gramsci): Groups excluded from hegemonic power structures who lack access to the institutions of representation — Spivak asks: Can they speak?"},
+  {w:"DIASPORA",     r:12, c:9,  d:'A', n:13, clue:"Dispersal of a people from their homeland; key concept in postcolonial studies",
+   note:"Diaspora: The scattering of a people from their place of origin. In cultural studies, it describes hybrid identities formed in displacement and the negotiation of belonging."},
+  {w:"HERMENEUTICS", r:14, c:0,  d:'A', n:14, clue:"Theory and method of text interpretation; Gadamer's 'fusion of horizons'",
+   note:"Hermeneutics (Gadamer, Ricoeur): The theory of interpretation. Gadamer argued that understanding is a 'fusion of horizons' between reader and text across historical distance."},
+  {w:"POSTSTRUCTURALISM",r:14,c:14,d:'A',n:15,clue:"Movement after structuralism questioning stable meanings; Derrida, Foucault",
+   note:"Post-Structuralism: Challenged structuralism's belief in stable, universal systems of meaning, arguing that signs are unstable, meaning is deferred, and structures are ideological."},
+  {w:"MIMESIS",      r:16, c:0,  d:'A', n:16, clue:"Aristotle's concept of artistic imitation of reality",
+   note:"Mimesis (Aristotle): The imitation of reality in art and literature. Later theorists debated whether mimesis is mere copy or creative re-presentation of the world."},
+  {w:"HETEROGLOSSIA",r:16, c:7,  d:'A', n:17, clue:"Bakhtin: the presence of multiple social languages within a single text",
+   note:"Heteroglossia (Bakhtin): The coexistence of multiple varieties of language within a single utterance or text — different registers, dialects, and ideological positions in dialogue."},
+  {w:"ONTOLOGY",     r:18, c:0,  d:'A', n:18, clue:"Branch of philosophy concerned with the nature of being and existence",
+   note:"Ontology: The philosophical study of what exists and the categories of being. In research, it shapes your assumptions about the nature of the reality you are studying."},
+  {w:"EPISTEMOLOGY", r:18, c:9,  d:'A', n:19, clue:"Theory of knowledge: what can we know and how do we know it?",
+   note:"Epistemology: The branch of philosophy concerned with the nature and scope of knowledge. Every research method implies an epistemological position — how we know what we know."},
+
+  // DOWN
+  {w:"DECONSTRUCTION",r:0, c:0,  d:'D', n:20, clue:"Derrida's method: reading texts to expose internal contradictions",
+   note:"Deconstruction (Derrida): A reading strategy that reveals how texts undermine their own assumptions — showing that binary oppositions (presence/absence) are unstable."},
+  {w:"SIGNIFIED",    r:0,  c:4,  d:'D', n:21, clue:"Saussure's term: the concept or mental content associated with a sign",
+   note:"The Signified is the mental concept paired with the signifier. The relationship between signifier and signified is arbitrary — no natural or necessary connection."},
+  {w:"OTHERNESS",    r:0,  c:8,  d:'D', n:22, clue:"The state of being different; Levinas and Said's 'Other' in postcolonial thought",
+   note:"Othering (Said, Levinas): The process by which dominant groups define themselves against a constructed 'Other' — a process central to Orientalism and colonial discourse."},
+  {w:"HEGEMONY",     r:0,  c:10, d:'D', n:23, clue:"(Same word, vertical route) Cultural leadership normalised into common sense",
+   note:"See annotation above. Revisit: Hegemony operates through civil society — schools, media, religion — shaping what seems 'natural' and 'inevitable.'"},
+  {w:"IDEOLOGY",     r:0,  c:14, d:'D', n:24, clue:"(Down) Belief system masking material conditions of production",
+   note:"See annotation above. In Marxist theory, ideology is the superstructure that reflects and reinforces the economic base."},
+  {w:"PRAXIS",       r:2,  c:2,  d:'D', n:25, clue:"Gramsci's and Freire's term: the union of reflection and transformative action",
+   note:"Praxis (Freire, Gramsci): Not mere theory, not mere action, but critical reflection linked to transformative practice — the goal of critical pedagogy and activist research."},
+  {w:"PARADIGM",     r:2,  c:6,  d:'D', n:26, clue:"Kuhn's term: a dominant framework of scientific thought in a given era",
+   note:"Paradigm (Kuhn): A set of assumptions, concepts, values, and practices that constitute a way of viewing reality — science progresses through paradigm shifts, not gradual accumulation."},
+  {w:"NARRATIVE",    r:2,  c:11, d:'D', n:27, clue:"The organisation of events into story form; structuralism's key concern",
+   note:"Narrative: The arrangement of events into a meaningful sequence. Structuralists (Propp, Greimas) sought universal grammar of narrative; poststructuralists questioned its stability."},
+  {w:"POSTCOLONIALISM",r:4,c:17, d:'D', n:28,clue:"Critical framework examining effects and legacies of colonial power",
+   note:"Postcolonialism: A field that examines the cultural, political, and epistemic effects of colonialism. Key figures: Frantz Fanon, Edward Said, Homi Bhabha, Gayatri Spivak."},
+  {w:"RHIZOME",      r:6,  c:1,  d:'D', n:29, clue:"Deleuze and Guattari's model of non-hierarchical, networked thought",
+   note:"Rhizome (Deleuze & Guattari): As opposed to the tree (hierarchical), the rhizome has no beginning or end — it spreads laterally, resists organisation, models nomadic thought."},
+  {w:"LIMINALITY",   r:6,  c:9,  d:'D', n:30, clue:"Turner's concept: threshold state of transition in ritual and identity",
+   note:"Liminality (Victor Turner): The threshold or 'in-between' state in rites of passage — ambiguous, transformative, and outside normal social structures."},
+  {w:"POLYPHONY",    r:4,  c:11, d:'D', n:31, clue:"(Down) Multi-voiced text where characters resist authorial control",
+   note:"See annotation above. In Dostoevsky's novels, Bakhtin found the highest form of polyphony — characters who genuinely resist the author's monologic control."},
+  {w:"ONTOLOGY",     r:6,  c:15, d:'D', n:32, clue:"(Down) The 'what exists' question underpinning every research project",
+   note:"See annotation above. A realist ontology assumes an external reality; an idealist/interpretivist ontology sees reality as socially constructed."},
+  {w:"GENEALOGY",    r:8,  c:3,  d:'D', n:33, clue:"Foucault's historical method tracing descent of ideas through power",
+   note:"Genealogy (Foucault, after Nietzsche): A historical method that traces the contingent, often violent origins of ideas and institutions — resisting teleological narratives."},
+  {w:"PERFORMATIVITY",r:8, c:7,  d:'D', n:34,clue:"Butler: gender (and identity) constituted through repeated acts, not essence",
+   note:"Performativity (Butler): Gender is not what you are but what you do — constituted through repeated, citational acts. Draws on Austin's speech act theory."},
+  {w:"BRICOLAGE",    r:10, c:5,  d:'D', n:35, clue:"Lévi-Strauss: using whatever is at hand; in research, mixing methods creatively",
+   note:"Bricolage (Lévi-Strauss, Denzin): The practice of using multiple methodological strategies to address complex research questions — working with what is available."},
+  {w:"HYBRIDITY",    r:10, c:13, d:'D', n:36, clue:"Bhabha's concept: in-between cultural spaces produced by colonialism",
+   note:"Hybridity (Bhabha): The 'Third Space' of enunciation where colonial and colonised cultures meet — producing new, ambivalent cultural forms that resist essentialism."},
+  {w:"POLYSEMY",     r:12, c:1,  d:'D', n:37, clue:"Multiple possible meanings carried by a single sign or text",
+   note:"Polysemy: The coexistence of multiple meanings within a single word or text. Stuart Hall argued audiences decode texts in multiple ways: preferred, negotiated, oppositional."},
+  {w:"EMPIRICISM",   r:12, c:6,  d:'D', n:38, clue:"Knowledge derived from sensory experience; foundation of scientific method",
+   note:"Empiricism (Locke, Hume): The philosophical view that knowledge is grounded in sensory experience and observation — the foundation of inductive reasoning and scientific research."},
+  {w:"LOGOCENTRISM", r:14, c:2,  d:'D', n:39, clue:"Derrida: Western philosophy's privileging of speech over writing",
+   note:"Logocentrism (Derrida): The privileging of voice/presence over writing in Western metaphysics — Derrida's deconstruction exposed this hierarchy as arbitrary and unstable."},
+  {w:"THESIS",       r:14, c:10, d:'D', n:40, clue:"Central argument or claim of a research paper or dissertation",
+   note:"Thesis Statement: The central, arguable claim of a research paper. An effective thesis is specific, contestable, and supported through evidence and analysis throughout the paper."},
+  {w:"CITATION",     r:16, c:4,  d:'D', n:41, clue:"Acknowledgment of sources; also Butler's 'citationality' — repeating norms",
+   note:"Citation: In research writing, proper attribution of sources. In Butler's theory, 'citationality' refers to the way norms are repeated and reinforced through performative acts."},
+  {w:"SYNTAX",       r:16, c:8,  d:'D', n:42, clue:"The rules governing sentence structure in a language",
+   note:"Syntax: The rules and principles that govern the structure of sentences. In literary analysis, syntactic choices carry ideological and aesthetic implications."},
+  {w:"TROPE",        r:16, c:12, d:'D', n:43, clue:"Figurative turn of language: metaphor, irony, metonymy are all examples",
+   note:"Trope: A figure of speech or rhetorical device. Hayden White argued that historical writing is structured by master tropes: metaphor, metonymy, synecdoche, irony."},
+
+  // Additional ACROSS words
+  {w:"SEMIOTICS",    r:1,  c:3,  d:'A', n:44, clue:"The study of signs and their meanings; Saussure and Peirce founded it",
+   note:"Semiotics (Saussure, Peirce): The systematic study of signs — how meaning is produced through systems of difference. Roland Barthes extended it to popular culture."},
+  {w:"ARCHIVE",      r:3,  c:2,  d:'A', n:45, clue:"Foucault's system of rules governing what can be said; also physical record",
+   note:"Archive (Foucault): Not just a repository of documents, but the system that determines what statements are possible, preserved, and authorised within a discursive formation."},
+  {w:"RHETORIC",     r:5,  c:1,  d:'A', n:46, clue:"The art of effective and persuasive communication; Aristotle's logos/ethos/pathos",
+   note:"Rhetoric: The art of persuasive communication. Aristotle identified three appeals: logos (logic), ethos (authority/character), and pathos (emotion)."},
+  {w:"CANON",        r:7,  c:2,  d:'A', n:47, clue:"The body of works deemed central to a literary tradition — often contested",
+   note:"The Canon: The set of texts regarded as authoritative in literary culture. Feminist and postcolonial critics challenged the Western canon for excluding marginalised voices."},
+  {w:"CRITIQUE",     r:9,  c:3,  d:'A', n:48, clue:"Systematic evaluation; in Frankfurt School, a mode of revealing ideology",
+   note:"Critique (Frankfurt School, Kant): In critical theory, not just criticism but a systematic unveiling of the hidden assumptions and power relations within cultural objects."},
+  {w:"AFFECT",       r:11, c:4,  d:'A', n:49, clue:"Pre-cognitive bodily intensity; Massumi distinguishes from emotion",
+   note:"Affect (Massumi, Deleuze): The pre-subjective intensity registered in the body before conscious emotion — important to new materialisms and posthumanist theory."},
+  {w:"THEORY",       r:13, c:3,  d:'A', n:50, clue:"Systematic explanation offering analytical framework for understanding phenomena",
+   note:"Theory in literary/cultural studies: Not abstract speculation but a rigorous set of concepts that enable systematic analysis. All reading involves theoretical assumptions."},
+  {w:"ENCODING",     r:15, c:1,  d:'A', n:51, clue:"Stuart Hall: the production of meaning in media by dominant institutions",
+   note:"Encoding/Decoding (Stuart Hall): Producers encode messages with preferred meanings; audiences decode them in ways that may confirm, negotiate, or oppose those meanings."},
+  {w:"CULTURE",      r:17, c:2,  d:'A', n:52, clue:"Williams: 'ordinary'; Geertz: 'webs of significance'; both contest elitist definitions",
+   note:"Culture (Raymond Williams, Clifford Geertz): Williams argued culture is 'ordinary' — not just high art. Geertz defined it as 'webs of significance' humans spin and inhabit."},
+  {w:"ABDUCTION",    r:19, c:1,  d:'A', n:53, clue:"Peirce's third form of inference: reasoning to the best explanation",
+   note:"Abduction (Peirce): A form of logical inference that produces the most plausible explanation for a set of observations — distinct from deduction and induction."},
+
+  // Additional DOWN words
+  {w:"LACUNA",       r:0,  c:3,  d:'D', n:54, clue:"A gap or missing portion in a text, archive, or argument",
+   note:"Lacuna: A gap in a manuscript, text, or argument. In research, identifying lacunae in existing scholarship is a key strategy for justifying a new study."},
+  {w:"METALEPSIS",   r:1,  c:19, d:'D', n:55, clue:"Rhetorical figure: transgression of narrative levels; author enters the story",
+   note:"Metalepsis: A transgression of ontological boundaries in narrative — when a character addresses the reader, or an author enters the fictional world."},
+  {w:"EXEGESIS",     r:2,  c:16, d:'D', n:56, clue:"Detailed critical interpretation and explanation of a text, often biblical",
+   note:"Exegesis: Detailed critical analysis of a text, originally applied to scripture. In literary studies, it refers to close, line-by-line interpretive reading."},
+  {w:"MATRIX",       r:4,  c:5,  d:'D', n:57, clue:"Theoretical framework or grid within which a concept is embedded",
+   note:"Matrix: In research and theory, a structural framework that organises relationships between concepts — from Greimasian squares to methodological matrices."},
+  {w:"DIEGESIS",     r:6,  c:3,  d:'D', n:58, clue:"Genette: the narrative world within the story; opposite of mimesis",
+   note:"Diegesis (Genette): The internal world of the narrative — events, characters, and spaces that exist within the story. Extradiegetic elements exist outside this world."},
+  {w:"APORIA",       r:8,  c:17, d:'D', n:59, clue:"Derrida's term: irresolvable logical contradiction within a text",
+   note:"Aporia (Derrida, Plato): An irresolvable internal contradiction or impasse in an argument. Derrida used it to reveal where texts undo their own logic."},
+  {w:"FOCALIZATION", r:10, c:1,  d:'D', n:60, clue:"Genette's narratological term: through whose perspective a story is filtered",
+   note:"Focalization (Genette): The relationship between the narrative vision and the agent through whom it is filtered — distinguishes who sees from who speaks."},
+  {w:"ALTERITY",     r:12, c:4,  d:'D', n:61, clue:"The condition of being 'other'; philosophical term for radical difference",
+   note:"Alterity: From Latin 'alter' (other) — radical difference or otherness. In ethics (Levinas), it names the irreducible difference of the Other that makes ethical obligation possible."},
+  {w:"MYTHOS",       r:14, c:8,  d:'D', n:62, clue:"Aristotle and Frye: the narrative plot structure; deep story pattern",
+   note:"Mythos (Aristotle, Northrop Frye): The plot or narrative structure of a literary work. Frye identified four mythoi: romance, tragedy, irony/satire, comedy."},
+  {w:"SYNTAX",       r:16, c:8,  d:'D', n:63, clue:"see clue 42",
+   note:""},
+  {w:"DEIXIS",       r:18, c:2,  d:'D', n:64, clue:"Linguistic pointing: words like 'this', 'here', 'now' anchored to context",
+   note:"Deixis: Expressions that derive their meaning from context — spatial (here/there), temporal (now/then), personal (I/you). Key to discourse analysis and pragmatics."},
+  {w:"LOGOS",        r:0,  c:18, d:'D', n:65, clue:"Aristotle's logical appeal in rhetoric; also 'the Word' in Christian theology",
+   note:"Logos: In rhetoric, the appeal to logic and reason. In theology, 'the Word' (John 1:1). Derrida's 'logocentrism' critiques the privileging of logos in Western thought."},
+  {w:"AGENCY",       r:2,  c:7,  d:'D', n:66, clue:"The capacity of individuals or structures to act; contested in theory",
+   note:"Agency: The capacity to act independently and make choices. Structuralists emphasised structural determination; poststructuralists sought to theorise agency within constraint."},
+  {w:"SUBLIME",      r:4,  c:13, d:'D', n:67, clue:"Kant and Burke: overwhelming aesthetic experience beyond beauty",
+   note:"The Sublime (Kant, Burke, Lyotard): An aesthetic category in which the imagination is overwhelmed by magnitude or power. Lyotard associated it with the unpresentable in postmodern art."},
+  {w:"AXIOLOGY",     r:6,  c:11, d:'D', n:68, clue:"The study of values; in research, your stance on what is worth knowing",
+   note:"Axiology: The philosophical study of value and ethics. In research methodology, your axiological position shapes what you consider worth studying and how you handle that responsibility."},
+  {w:"REFLEXIVITY",  r:8,  c:15, d:'D', n:69, clue:"Researcher's self-awareness of their position's effect on the research",
+   note:"Reflexivity: The practice of critically examining how the researcher's own social position, values, and assumptions shape the research process and findings."},
+  {w:"PALIMPSEST",   r:10, c:18, d:'D', n:70, clue:"A text overwritten on another; used metaphorically for layered cultural memory",
+   note:"Palimpsest: A manuscript where earlier text was erased and overwritten, but traces remain. Metaphorically, it describes cultural memory, cities, and identity as layered inscriptions."},
+  {w:"IRONY",        r:12, c:16, d:'D', n:71, clue:"A mode of speech meaning the opposite; Rorty called it the foundation of liberal hope",
+   note:"Irony (Rorty, Kierkegaard): Saying one thing and meaning another. For Richard Rorty, the 'liberal ironist' holds beliefs while acknowledging their contingency."},
+  {w:"HABITUS",      r:14, c:5,  d:'D', n:72, clue:"Bourdieu: dispositions internalised through social experience that guide action",
+   note:"Habitus (Bourdieu): The durable, transposable dispositions internalised by individuals through their social experiences — generating practices without explicit rule-following."},
+  {w:"CATHARSIS",    r:16, c:0,  d:'D', n:73, clue:"Aristotle: the emotional purging effect of tragedy on the audience",
+   note:"Catharsis (Aristotle): The purging or clarification of pity and fear that tragedy produces in the audience — the telos of tragic mimesis in the Poetics."},
+  {w:"OVERDETERMINATION",r:0,c:16,d:'D',n:74,clue:"Althusser: social formation shaped by multiple contradictions at once",
+   note:"Overdetermination (Althusser, after Freud): The idea that social structures are shaped by multiple, heterogeneous contradictions — no single cause determines the whole."},
+];
+
+// Build grid
+const BLANK = '.';
+let grid = [];
+let cellWords = []; // each cell: [{num, dir, wordIdx, posInWord}]
+let wordList = [];
+let userGrid = [];
+let solvedWords = new Set();
+let activeCell = null;
+let activeDir = 'A';
+let activeWordIdx = null;
+
+function initGrid() {
+  for (let r = 0; r < GRID_SIZE; r++) {
+    grid[r] = [];
+    cellWords[r] = [];
+    userGrid[r] = [];
+    for (let c = 0; c < GRID_SIZE; c++) {
+      grid[r][c] = BLANK;
+      cellWords[r][c] = [];
+      userGrid[r][c] = '';
+    }
+  }
+
+  // Remove duplicate word numbers and consolidate
+  const seen = new Set();
+  wordList = [];
+  WORDS.forEach(w => {
+    // Check bounds
+    const len = w.w.length;
+    if (w.d === 'A' && w.c + len > GRID_SIZE) return;
+    if (w.d === 'D' && w.r + len > GRID_SIZE) return;
+
+    const key = `${w.n}-${w.d}`;
+    if (seen.has(key)) return; // skip exact duplicate num+dir combos we used for notes
+    seen.add(key);
+
+    const idx = wordList.length;
+    wordList.push({...w, idx, solved: false, revealed: []});
+
+    for (let i = 0; i < len; i++) {
+      const r = w.d === 'A' ? w.r : w.r + i;
+      const c = w.d === 'A' ? w.c + i : w.c;
+      if (r < GRID_SIZE && c < GRID_SIZE) {
+        grid[r][c] = w.w[i];
+        cellWords[r][c].push({num: w.n, dir: w.d, wordIdx: idx, posInWord: i});
+      }
+    }
+  });
+}
+
+function buildDOM() {
+  const gridEl = document.getElementById('crosswordGrid');
+  gridEl.style.gridTemplateColumns = `repeat(${GRID_SIZE}, 34px)`;
+  gridEl.style.gridTemplateRows = `repeat(${GRID_SIZE}, 34px)`;
+
+  // Determine cell numbers
+  const cellNum = {};
+  wordList.forEach(w => {
+    const key = `${w.r}-${w.c}`;
+    if (!cellNum[key] || cellNum[key] > w.n) cellNum[key] = w.n;
+  });
+
+  for (let r = 0; r < GRID_SIZE; r++) {
+    for (let c = 0; c < GRID_SIZE; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell' + (grid[r][c] === BLANK ? ' black' : '');
+      cell.dataset.r = r;
+      cell.dataset.c = c;
+      cell.id = `cell-${r}-${c}`;
+
+      if (grid[r][c] !== BLANK) {
+        const numKey = `${r}-${c}`;
+        if (cellNum[numKey]) {
+          const numEl = document.createElement('div');
+          numEl.className = 'cell-number';
+          numEl.textContent = cellNum[numKey];
+          cell.appendChild(numEl);
+        }
+        const inp = document.createElement('input');
+        inp.className = 'cell-input';
+        inp.maxLength = 1;
+        inp.dataset.r = r;
+        inp.dataset.c = c;
+        inp.addEventListener('click', onCellClick);
+        inp.addEventListener('keydown', onKeyDown);
+        inp.addEventListener('input', onInput);
+        cell.appendChild(inp);
+      }
+      gridEl.appendChild(cell);
+    }
+  }
+
+  // Build clue lists
+  const acrossDiv = document.getElementById('acrossClues');
+  const downDiv = document.getElementById('downClues');
+
+  const acrossWords = wordList.filter(w => w.d === 'A').sort((a,b) => a.n - b.n);
+  const downWords   = wordList.filter(w => w.d === 'D').sort((a,b) => a.n - b.n);
+
+  acrossWords.forEach(w => {
+    const item = document.createElement('div');
+    item.className = 'clue-item';
+    item.id = `clue-A-${w.n}`;
+    item.dataset.widx = w.idx;
+    item.innerHTML = `<span class="clue-num">${w.n}A</span><span class="clue-text">${w.clue} (${w.w.length})</span>`;
+    item.addEventListener('click', () => selectWordByIdx(w.idx));
+    acrossDiv.appendChild(item);
+  });
+
+  downWords.forEach(w => {
+    const item = document.createElement('div');
+    item.className = 'clue-item';
+    item.id = `clue-D-${w.n}`;
+    item.dataset.widx = w.idx;
+    item.innerHTML = `<span class="clue-num">${w.n}D</span><span class="clue-text">${w.clue} (${w.w.length})</span>`;
+    item.addEventListener('click', () => selectWordByIdx(w.idx));
+    downDiv.appendChild(item);
+  });
+
+  document.getElementById('totalWords').textContent = wordList.length;
+}
+
+function getInput(r, c) {
+  return document.querySelector(`#cell-${r}-${c} .cell-input`);
+}
+
+function onCellClick(e) {
+  const r = parseInt(e.target.dataset.r);
+  const c = parseInt(e.target.dataset.c);
+
+  if (activeCell && activeCell.r === r && activeCell.c === c) {
+    // Toggle direction
+    const dirs = cellWords[r][c].map(cw => cw.dir);
+    if (dirs.includes('A') && dirs.includes('D')) {
+      activeDir = activeDir === 'A' ? 'D' : 'A';
+    }
+  } else {
+    activeCell = {r, c};
+    // Pick best direction for this cell
+    const dirs = cellWords[r][c].map(cw => cw.dir);
+    if (!dirs.includes(activeDir)) {
+      activeDir = dirs[0] || 'A';
+    }
+  }
+
+  selectCell(r, c);
+  e.target.focus();
+}
+
+function selectCell(r, c) {
+  activeCell = {r, c};
+  highlightWord();
+  updateCurrentClue();
+}
+
+function selectWordByIdx(idx) {
+  const w = wordList[idx];
+  activeDir = w.d;
+  activeCell = {r: w.r, c: w.c};
+  const inp = getInput(w.r, w.c);
+  if (inp) { inp.focus(); highlightWord(); updateCurrentClue(); }
+}
+
+function highlightWord() {
+  // Clear all
+  document.querySelectorAll('.cell').forEach(c => {
+    c.classList.remove('active', 'word-active');
+  });
+  document.querySelectorAll('.clue-item').forEach(c => c.classList.remove('active-clue'));
+
+  if (!activeCell) return;
+
+  const {r, c} = activeCell;
+  const cwArr = cellWords[r][c].filter(cw => cw.dir === activeDir);
+  if (!cwArr.length) return;
+
+  const cw = cwArr[0];
+  const w = wordList[cw.wordIdx];
+  activeWordIdx = cw.wordIdx;
+
+  // Highlight word cells
+  for (let i = 0; i < w.w.length; i++) {
+    const wr = w.d === 'A' ? w.r : w.r + i;
+    const wc = w.d === 'A' ? w.c + i : w.c;
+    const cellEl = document.getElementById(`cell-${wr}-${wc}`);
+    if (cellEl) cellEl.classList.add('word-active');
+  }
+
+  // Highlight active cell
+  const activeEl = document.getElementById(`cell-${r}-${c}`);
+  if (activeEl) { activeEl.classList.remove('word-active'); activeEl.classList.add('active'); }
+
+  // Highlight clue
+  const clueEl = document.getElementById(`clue-${w.d}-${w.n}`);
+  if (clueEl) {
+    clueEl.classList.add('active-clue');
+    clueEl.scrollIntoView({block:'nearest'});
+  }
+}
+
+function updateCurrentClue() {
+  if (!activeCell || activeWordIdx === null) return;
+  const w = wordList[activeWordIdx];
+  document.getElementById('currentClueText').textContent = w.clue;
+  document.getElementById('currentClueDir').textContent = `${w.n} ${w.d === 'A' ? 'Across' : 'Down'} — ${w.w.length} letters`;
+  showClueCard(w);
+}
+
+function showClueCard(w) {
+  const card = document.getElementById('clueCard');
+  if (!activeCell) { card.classList.remove('visible'); return; }
+
+  // Update card content
+  document.getElementById('clueCardNum').textContent = `${w.n} ${w.d === 'A' ? 'Across' : 'Down'}`;
+  document.getElementById('clueCardDirBadge').textContent = w.d === 'A' ? 'ACROSS' : 'DOWN';
+  document.getElementById('clueCardText').textContent = w.clue;
+
+  // Build blanks row
+  const blanksEl = document.getElementById('clueCardBlanks');
+  blanksEl.innerHTML = '';
+  for (let i = 0; i < w.w.length; i++) {
+    const r2 = w.d === 'A' ? w.r : w.r + i;
+    const c2 = w.d === 'A' ? w.c + i : w.c;
+    const val = userGrid[r2][c2];
+    const isActive = (r2 === activeCell.r && c2 === activeCell.c);
+    const div = document.createElement('div');
+    div.className = 'clue-card-blank' + (val ? ' filled' : '') + (isActive ? ' current-pos' : '');
+    div.textContent = val || '';
+    blanksEl.appendChild(div);
+  }
+
+  // Position near the active cell
+  const cellEl = document.getElementById(`cell-${activeCell.r}-${activeCell.c}`);
+  if (!cellEl) return;
+
+  const cellRect = cellEl.getBoundingClientRect();
+  const cardW = 300;
+  const cardH = 160;
+  const margin = 10;
+  const arrowEl = document.getElementById('clueCardArrow');
+
+  let left = cellRect.left + window.scrollX;
+  let top;
+  let arrowDown = false;
+
+  // Clamp horizontally
+  left = Math.max(margin, Math.min(left, window.innerWidth - cardW - margin));
+
+  // Position above or below cell
+  const spaceBelow = window.innerHeight - cellRect.bottom;
+  if (spaceBelow > cardH + 20) {
+    top = cellRect.bottom + window.scrollY + 12;
+    arrowDown = false;
+  } else {
+    top = cellRect.top + window.scrollY - cardH - 12;
+    arrowDown = true;
+  }
+
+  card.style.left = left + 'px';
+  card.style.top = top + 'px';
+  card.style.width = cardW + 'px';
+
+  // Arrow position
+  const arrowLeft = Math.min(Math.max(cellRect.left - left + cellRect.width/2 - 8, 10), cardW - 30);
+  arrowEl.style.left = arrowLeft + 'px';
+  arrowEl.className = 'clue-card-arrow' + (arrowDown ? ' arrow-down' : '');
+
+  card.classList.add('visible');
+}
+
+function hideClueCard() {
+  document.getElementById('clueCard').classList.remove('visible');
+}
+
+function onInput(e) {
+  const r = parseInt(e.target.dataset.r);
+  const c = parseInt(e.target.dataset.c);
+  const val = e.target.value.replace(/[^a-zA-Z]/g,'').toUpperCase().slice(-1);
+  e.target.value = val;
+  userGrid[r][c] = val;
+
+  if (val) moveToNext(r, c);
+  checkWordCompletion();
+  // Refresh clue card blanks
+  if (activeWordIdx !== null) showClueCard(wordList[activeWordIdx]);
+}
+
+function onKeyDown(e) {
+  const r = parseInt(e.target.dataset.r);
+  const c = parseInt(e.target.dataset.c);
+
+  if (e.key === 'Backspace') {
+    if (e.target.value === '') {
+      moveToPrev(r, c);
+    } else {
+      e.target.value = '';
+      userGrid[r][c] = '';
+    }
+    e.preventDefault();
+    return;
+  }
+
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const nextDir = e.shiftKey ? -1 : 1;
+    const idx = activeWordIdx !== null ? activeWordIdx + nextDir : 0;
+    const newIdx = Math.max(0, Math.min(wordList.length - 1, idx));
+    selectWordByIdx(newIdx);
+    return;
+  }
+
+  const moves = {
+    'ArrowRight': [0,1,'A'], 'ArrowLeft': [0,-1,'A'],
+    'ArrowDown': [1,0,'D'], 'ArrowUp': [-1,0,'D']
+  };
+  if (moves[e.key]) {
+    e.preventDefault();
+    const [dr, dc, dir] = moves[e.key];
+    const nr = r + dr, nc = c + dc;
+    if (nr >= 0 && nr < GRID_SIZE && nc >= 0 && nc < GRID_SIZE && grid[nr][nc] !== BLANK) {
+      activeDir = dir;
+      activeCell = {r: nr, c: nc};
+      const inp = getInput(nr, nc);
+      if (inp) { inp.focus(); highlightWord(); updateCurrentClue(); }
+    }
+  }
+}
+
+function moveToNext(r, c) {
+  if (!activeWordIdx === null) return;
+  const w = wordList[activeWordIdx];
+  if (!w) return;
+  let nr = r, nc = c;
+  if (w.d === 'A') nc++;
+  else nr++;
+  if (nr < GRID_SIZE && nc < GRID_SIZE && grid[nr][nc] !== BLANK) {
+    activeCell = {r: nr, c: nc};
+    const inp = getInput(nr, nc);
+    if (inp) { inp.focus(); highlightWord(); }
+  }
+}
+
+function moveToPrev(r, c) {
+  if (activeWordIdx === null) return;
+  const w = wordList[activeWordIdx];
+  if (!w) return;
+  let nr = r, nc = c;
+  if (w.d === 'A') nc--;
+  else nr--;
+  if (nr >= 0 && nc >= 0 && grid[nr][nc] !== BLANK) {
+    activeCell = {r: nr, c: nc};
+    const inp = getInput(nr, nc);
+    if (inp) { inp.focus(); highlightWord(); }
+  }
+}
+
+function checkWordCompletion() {
+  let solvedCount = 0;
+  wordList.forEach((w, idx) => {
+    let complete = true;
+    let correct = true;
+    for (let i = 0; i < w.w.length; i++) {
+      const r = w.d === 'A' ? w.r : w.r + i;
+      const c = w.d === 'A' ? w.c + i : w.c;
+      const v = userGrid[r][c];
+      if (!v) complete = false;
+      if (v !== w.w[i]) correct = false;
+    }
+    if (correct && complete && !solvedWords.has(idx)) {
+      solvedWords.add(idx);
+      markWordSolved(w, idx);
+    }
+    if (solvedWords.has(idx)) solvedCount++;
+  });
+
+  updateProgress(solvedCount);
+  if (solvedCount === wordList.length) setTimeout(showVictory, 1000);
+}
+
+function markWordSolved(w, idx) {
+  // Glow cells
+  for (let i = 0; i < w.w.length; i++) {
+    const r = w.d === 'A' ? w.r : w.r + i;
+    const c = w.d === 'A' ? w.c + i : w.c;
+    const cellEl = document.getElementById(`cell-${r}-${c}`);
+    if (cellEl) cellEl.classList.add('correct');
+  }
+  // Mark clue
+  const clueEl = document.getElementById(`clue-${w.d}-${w.n}`);
+  if (clueEl) clueEl.classList.add('solved-clue');
+
+  // Add annotation
+  if (w.note) addAnnotation(w.w, w.note);
+}
+
+function addAnnotation(word, note) {
+  const feed = document.getElementById('annotationFeed');
+  // Clear placeholder
+  const placeholder = feed.querySelector('div[style]');
+  if (placeholder && placeholder.textContent.includes('Solve words')) placeholder.remove();
+
+  const ann = document.createElement('div');
+  ann.className = 'annotation';
+  ann.innerHTML = `<span class="annotation-word">${word}</span>${note}`;
+  feed.insertBefore(ann, feed.firstChild);
+  feed.scrollTop = 0;
+}
+
+function updateProgress(solved) {
+  const total = wordList.length;
+  const pct = total ? (solved / total * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressStats').innerHTML = `${solved} / <span id="totalWords">${total}</span> words solved`;
+}
+
+function checkAll() {
+  wordList.forEach((w, idx) => {
+    let correct = true;
+    for (let i = 0; i < w.w.length; i++) {
+      const r = w.d === 'A' ? w.r : w.r + i;
+      const c = w.d === 'A' ? w.c + i : w.c;
+      const inp = getInput(r, c);
+      if (inp && userGrid[r][c] && userGrid[r][c] !== w.w[i]) {
+        inp.style.color = '#c00';
+        setTimeout(() => { if (inp) inp.style.color = ''; }, 1200);
+        correct = false;
+      }
+    }
+  });
+  checkWordCompletion();
+}
+
+function revealCurrent() {
+  if (!activeCell) return;
+  const {r, c} = activeCell;
+  const inp = getInput(r, c);
+  if (inp && grid[r][c] !== BLANK) {
+    inp.value = grid[r][c];
+    userGrid[r][c] = grid[r][c];
+    checkWordCompletion();
+  }
+}
+
+function clearAll() {
+  if (!confirm('Clear the entire puzzle?')) return;
+  for (let r = 0; r < GRID_SIZE; r++) {
+    for (let c = 0; c < GRID_SIZE; c++) {
+      userGrid[r][c] = '';
+      const inp = getInput(r, c);
+      if (inp) inp.value = '';
+      const cellEl = document.getElementById(`cell-${r}-${c}`);
+      if (cellEl) cellEl.classList.remove('correct');
+    }
+  }
+  solvedWords.clear();
+  document.querySelectorAll('.clue-item').forEach(c => c.classList.remove('solved-clue'));
+  document.getElementById('annotationFeed').innerHTML = `<div style="font-family:'IM Fell English',serif;font-style:italic;font-size:0.75rem;color:var(--sepia);padding:8px;">Solve words to unlock theoretical notes...</div>`;
+  updateProgress(0);
+}
+
+function showVictory() {
+  document.getElementById('victoryScreen').style.display = 'flex';
+}
+
+function closeVictory() {
+  document.getElementById('victoryScreen').style.display = 'none';
+}
+
+// Hide clue card when clicking outside the grid
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#crosswordGrid') && !e.target.closest('#clueCard') && !e.target.closest('.clue-item')) {
+    hideClueCard();
+    activeCell = null;
+    activeWordIdx = null;
+    document.querySelectorAll('.cell').forEach(c => c.classList.remove('active','word-active'));
+    document.querySelectorAll('.clue-item').forEach(c => c.classList.remove('active-clue'));
+    document.getElementById('currentClueText').textContent = 'Click any white cell on the grid to see your clue here.';
+    document.getElementById('currentClueDir').textContent = '';
+  }
+});
+
+// Date
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now = new Date();
+document.getElementById('datestamp').textContent = `${months[now.getMonth()]} ${now.getFullYear()} · Vol. I`;
+
+// INIT
+initGrid();
+buildDOM();
+</script>
+</body>
+</html>
